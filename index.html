@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wei Wen — AI & Data Enthusiast</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js"></script>
+  <style>
+    :root{
+      --bg:#0b0f16; --card:#0f1720; --muted:#98a0b3; --accent:#39c0ff; --accent-2:#7df2ff;
+      --glass: rgba(255,255,255,0.04); --glass-2: rgba(255,255,255,0.02);
+      --radius:14px; --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(57,192,255,0.04), transparent),
+                  linear-gradient(180deg, rgba(255,255,255,0.01), transparent 40%),
+                  var(--bg);
+      color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    .container{max-width:var(--maxw);margin:32px auto;padding:24px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#0b0f16;fon...
+    nav{display:flex;gap:12px}
+    .nav-link{color:var(--muted);text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600}
+    .nav-link:hover{color:var(--accent);background:var(--glass)}
+    .cta{padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,rgba(57,192,255,0.14),rgba(125,242,255,0.06));border:1px solid rgba(125,242,255,0.08);cursor:pointer}
+
+    footer{padding:18px 0;color:var(--muted);text-align:center;border-top:1px solid rgba(255,255,255,0.02)}
+
+    /* Portfolio Section Enhancements */
+    #portfolio-container {
+      display: flex; flex-wrap: wrap; gap: 20px; margin-top: 16px;
+    }
+    .project-tab {
+      border: 1px solid #23304a; border-radius: var(--radius); padding: 10px;
+      width: 210px; cursor: pointer; text-align: center; background: var(--card);
+      transition: box-shadow 0.2s, transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+    }
+    .project-tab:hover {
+      box-shadow: 0 2px 12px rgba(57,192,255,0.10);
+      background: var(--glass-2);
+      transform: translateY(-2px) scale(1.03);
+      border-color: var(--accent);
+    }
+    .project-tab img {
+      width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 8px;
+      background: #202635;
+    }
+    .project-tab h4 { margin: 8px 0 4px; font-size: 1.1rem; }
+    .project-tab p { color: var(--muted); font-size: 0.96rem; }
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0; top: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.48);
+      overflow: auto;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      margin: 40px auto; background: var(--card);
+      color: #e6eef8;
+      padding: 25px 30px; border-radius: var(--radius); width: 92%; max-width: 480px; position: relative;
+      box-shadow: 0 6px 32px rgba(57,192,255,0.11);
+      animation: fadeIn 0.15s;
+    }
+    .close {
+      position: absolute; top: 10px; right: 22px; font-size: 28px; color: var(--muted); cursor: pointer;
+      transition: color 0.13s;
+    }
+    .close:hover { color: var(--accent); }
+    #modal-image { margin: 16px 0 10px 0; border-radius: 8px; width: 100%; background: #202635; }
+    #modal-title { margin-bottom: 2px; }
+    #modal-description { color: var(--muted); }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="https://raw.githubusercontent.com/wwlim898/my-website/main/Me.jpeg" alt="Me" style="width:120px; height:auto; border-radius:12px;">
+        <div>
+          <div style="font-weight:700">Wei Wen</div>
+          <div class="muted" style="font-size:13px">AI & Data Consultant</div>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#ama">Ask Me Anything</a>
+        <a class="nav-link" href="#portfolio">Portfolio</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="about">
+        <h1>About Me</h1>
+        <p class="muted">Welcome to my website. I'm an AI and Data Enthusiast on building agentic workflows, automation systems, and data visualization dashboards.</p>
+      </section>
+
+      <section id="ama">
+        <h2>Ask Me Anything</h2>
+        <p class="muted">
+        Feel free to interact with my chatbot below. You can ask questions such as:<br>
+        <em>"Who is Wei Wen?"</em>, <em>"Where has he worked at?"</em>, <em>"What are his skillsets?"</em>, or <em>"What are his hobbies?"</em>
+    </p>
+    <iframe
+        src="https://www.chatbase.co/chatbot-iframe/Y0S4uKPnNyDoaZwZmHfLd"
+        width="100%"
+        style="height: 100%; min-height: 700px"
+        frameborder="0"
+    ></iframe>
+      </section>
+
+<section class="portfolio-section">
+        <h2>My Projects</h2>
+        
+        <div class="project-scroll-container">
+
+            <div class="project-tile" 
+                 data-title="Project Title One" 
+                 data-description="A brief description of Project One. This project focused on modern design principles and front-end development using React." 
+                 data-url="project-one-details.html">
+                <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=400&q=80" alt="Thumbnail for Project 1">
+                <div class="tile-overlay">Project One</div>
+            </div>
+
+            <div class="project-tile" 
+                 data-title="Project Title Two" 
+                 data-description="Project Two was a full-stack application leveraging Node.js and MongoDB. It was a challenging but rewarding experience."
+                 data-url="project-two-details.html">
+                <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=400&q=80" alt="Thumbnail for Project 2">
+                <div class="tile-overlay">Project Two</div>
+            </div>
+
+            </div>
+    </section>
+
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3 id="modal-title"></h3>
+            <p id="modal-description"></p>
+            <button id="modal-view-button">View Full Project</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+      <section id="contact">
+        <h2>Contact Me</h2>
+        <p class="muted"> Mobile: +65 91839965<br>
+        Email: limweiwen.warick@gmail.com</p>
+      </section>
+    </main>
+    <footer>
+      © <span id="year"></span> Wei Wen • Built with GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+    // === Portfolio Dynamic Section ===
+    const projects = [
+      {
+        title: "AI Dashboard Analytics",
+        description: "A real-time dashboard visualizing business KPIs using React, D3.js, and Python Flask backend.",
+        image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        title: "Automated Data Pipeline",
+        description: "ETL pipeline automating data cleaning, transformation, and loading into a cloud data warehouse.",
+        image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        title: "Chatbot for Customer Service",
+        description: "A GPT-powered chatbot for answering customer queries and automating support tickets.",
+        image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=400&q=80"
+      }
+      // Add more projects here!
+    ];
+
+    // Render portfolio
+    const container = document.getElementById('portfolio-container');
+    projects.forEach((proj, idx) => {
+      const div = document.createElement('div');
+      div.className = 'project-tab';
+      div.innerHTML = `
+        <img src="${proj.image}" alt="${proj.title}">
+        <h4>${proj.title}</h4>
+        <p>${proj.description.substring(0,70)}${proj.description.length>70?'...':''}</p>
+      `;
+      div.onclick = () => openModal(idx);
+      container.appendChild(div);
+    });
+    // Modal logic
+    function openModal(idx) {
+      const proj = projects[idx];
+      document.getElementById('modal-title').innerText = proj.title;
+      document.getElementById('modal-description').innerText = proj.description;
+      document.getElementById('modal-image').src = proj.image;
+      document.getElementById('project-modal').style.display = 'flex';
+    }
+    document.getElementById('close-modal').onclick = function() {
+      document.getElementById('project-modal').style.display = 'none';
+    };
+    window.onclick = function(event) {
+      if (event.target == document.getElementById('project-modal')) {
+        document.getElementById('project-modal').style.display = 'none';
+      }
+    };
+  </script>
+</body>
+</html>
